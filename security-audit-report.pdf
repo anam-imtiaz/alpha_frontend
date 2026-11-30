@@ -1,0 +1,651 @@
+%PDF-1.3
+%ºß¬à
+3 0 obj
+<</Type /Page
+/Parent 1 0 R
+/Resources 2 0 R
+/MediaBox [0 0 595.2799999999999727 841.8899999999999864]
+/Contents 4 0 R
+>>
+endobj
+4 0 obj
+<<
+/Length 6357
+>>
+stream
+0.200025 w
+0 G
+BT
+/F2 18 Tf
+20.6999999999999993 TL
+0 g
+40. 793.8899999999999864 Td
+(Frontend Security Audit Report) Tj
+ET
+BT
+/F1 11 Tf
+12.6499999999999986 TL
+0 g
+40. 771.8899999999999864 Td
+(Project: alpha_omega_project_frontend) Tj
+ET
+BT
+/F1 11 Tf
+12.6499999999999986 TL
+0 g
+40. 755.8899999999999864 Td
+(Generated: 2026-04-29) Tj
+ET
+BT
+/F1 11 Tf
+12.6499999999999986 TL
+0 g
+40. 739.8899999999999864 Td
+(Overall posture: Moderate risk) Tj
+ET
+BT
+/F2 12 Tf
+13.7999999999999989 TL
+0 g
+40. 709.8899999999999864 Td
+(Executive Summary) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+40. 693.8899999999999864 Td
+(- No critical issues or hardcoded secrets were found.) Tj
+T* (- 2 medium and 2 low severity findings were identified.) Tj
+T* (- npm audit reports 0 known dependency vulnerabilities.) Tj
+ET
+0. G
+0.200025 w
+0. G
+0.200025 w
+0.08 0.16 0.29 rg
+0.78 G
+0. w
+0.08 0.16 0.29 rg
+40. 641.8899999999999864 48. -17.1999999999999993 re
+f
+BT
+/F2 8 Tf
+9.1999999999999993 TL
+1. g
+44. 631.0899999999999181 Td
+(Severity) Tj
+ET
+0.08 0.16 0.29 rg
+0.78 G
+0. w
+0.08 0.16 0.29 rg
+88. 641.8899999999999864 120. -17.1999999999999993 re
+f
+BT
+/F2 8 Tf
+9.1999999999999993 TL
+1. g
+92. 631.0899999999999181 Td
+(Issue) Tj
+ET
+0.08 0.16 0.29 rg
+0.78 G
+0. w
+0.08 0.16 0.29 rg
+208. 641.8899999999999864 115. -17.1999999999999993 re
+f
+BT
+/F2 8 Tf
+9.1999999999999993 TL
+1. g
+212. 631.0899999999999181 Td
+(Evidence) Tj
+ET
+0.08 0.16 0.29 rg
+0.78 G
+0. w
+0.08 0.16 0.29 rg
+323. 641.8899999999999864 120. -17.1999999999999993 re
+f
+BT
+/F2 8 Tf
+9.1999999999999993 TL
+1. g
+327. 631.0899999999999181 Td
+(Risk) Tj
+ET
+0.08 0.16 0.29 rg
+0.78 G
+0. w
+0.08 0.16 0.29 rg
+443. 641.8899999999999864 120. -17.1999999999999993 re
+f
+BT
+/F2 8 Tf
+9.1999999999999993 TL
+1. g
+447. 631.0899999999999181 Td
+(Recommended Remediation) Tj
+ET
+0. G
+0.200025 w
+1. g
+0.78 G
+0.1 w
+1. g
+40. 624.6900000000000546 48. -35.5999999999999943 re
+B
+BT
+/F1 8 Tf
+9.1999999999999993 TL
+0.314 g
+44. 613.8899999999999864 Td
+(Medium) Tj
+ET
+1. g
+0.78 G
+0.1 w
+1. g
+88. 624.6900000000000546 120. -35.5999999999999943 re
+B
+BT
+/F1 8 Tf
+9.1999999999999993 TL
+0.314 g
+92. 613.8899999999999864 Td
+(Auth guard trusts cached user,) Tj
+T* (not token validity) Tj
+ET
+1. g
+0.78 G
+0.1 w
+1. g
+208. 624.6900000000000546 115. -35.5999999999999943 re
+B
+BT
+/F1 8 Tf
+9.1999999999999993 TL
+0.314 g
+212. 613.8899999999999864 Td
+(src/components/ProtectedRou) Tj
+T* (te.tsx,) Tj
+T* (src/context/AuthContext.tsx) Tj
+ET
+1. g
+0.78 G
+0.1 w
+1. g
+323. 624.6900000000000546 120. -35.5999999999999943 re
+B
+BT
+/F1 8 Tf
+9.1999999999999993 TL
+0.314 g
+327. 613.8899999999999864 Td
+(Protected pages may render) Tj
+T* (from stale session state until) Tj
+T* (API failure.) Tj
+ET
+1. g
+0.78 G
+0.1 w
+1. g
+443. 624.6900000000000546 120. -35.5999999999999943 re
+B
+BT
+/F1 8 Tf
+9.1999999999999993 TL
+0.314 g
+447. 613.8899999999999864 Td
+(Require auth bootstrap +) Tj
+T* (token-backed validation before) Tj
+T* (route access.) Tj
+ET
+1. g
+0.78 G
+0.1 w
+1. g
+40. 589.0900000000000318 48. -35.5999999999999943 re
+B
+BT
+/F1 8 Tf
+9.1999999999999993 TL
+0.314 g
+44. 578.2899999999999636 Td
+(Medium) Tj
+ET
+1. g
+0.78 G
+0.1 w
+1. g
+88. 589.0900000000000318 120. -35.5999999999999943 re
+B
+BT
+/F1 8 Tf
+9.1999999999999993 TL
+0.314 g
+92. 578.2899999999999636 Td
+(Token stored in sessionStorage) Tj
+ET
+1. g
+0.78 G
+0.1 w
+1. g
+208. 589.0900000000000318 115. -35.5999999999999943 re
+B
+BT
+/F1 8 Tf
+9.1999999999999993 TL
+0.314 g
+212. 578.2899999999999636 Td
+(src/context/AuthContext.tsx,) Tj
+T* (src/lib/axios.ts) Tj
+ET
+1. g
+0.78 G
+0.1 w
+1. g
+323. 589.0900000000000318 120. -35.5999999999999943 re
+B
+BT
+/F1 8 Tf
+9.1999999999999993 TL
+0.314 g
+327. 578.2899999999999636 Td
+(XSS can exfiltrate bearer token) Tj
+T* (from web storage.) Tj
+ET
+1. g
+0.78 G
+0.1 w
+1. g
+443. 589.0900000000000318 120. -35.5999999999999943 re
+B
+BT
+/F1 8 Tf
+9.1999999999999993 TL
+0.314 g
+447. 578.2899999999999636 Td
+(Prefer HttpOnly Secure) Tj
+T* (SameSite cookie-based) Tj
+T* (sessions.) Tj
+ET
+1. g
+0.78 G
+0.1 w
+1. g
+40. 553.4900000000000091 48. -26.3999999999999986 re
+B
+BT
+/F1 8 Tf
+9.1999999999999993 TL
+0.314 g
+44. 542.6900000000000546 Td
+(Low) Tj
+ET
+1. g
+0.78 G
+0.1 w
+1. g
+88. 553.4900000000000091 120. -26.3999999999999986 re
+B
+BT
+/F1 8 Tf
+9.1999999999999993 TL
+0.314 g
+92. 542.6900000000000546 Td
+(window.open used without) Tj
+T* (opener hardening) Tj
+ET
+1. g
+0.78 G
+0.1 w
+1. g
+208. 553.4900000000000091 115. -26.3999999999999986 re
+B
+BT
+/F1 8 Tf
+9.1999999999999993 TL
+0.314 g
+212. 542.6900000000000546 Td
+(src/services/statsService.ts) Tj
+ET
+1. g
+0.78 G
+0.1 w
+1. g
+323. 553.4900000000000091 120. -26.3999999999999986 re
+B
+BT
+/F1 8 Tf
+9.1999999999999993 TL
+0.314 g
+327. 542.6900000000000546 Td
+(Potential opener exposure in) Tj
+T* (new-tab flow.) Tj
+ET
+1. g
+0.78 G
+0.1 w
+1. g
+443. 553.4900000000000091 120. -26.3999999999999986 re
+B
+BT
+/F1 8 Tf
+9.1999999999999993 TL
+0.314 g
+447. 542.6900000000000546 Td
+(Open with noopener/noreferrer) Tj
+T* (or null out opener.) Tj
+ET
+1. g
+0.78 G
+0.1 w
+1. g
+40. 527.0900000000000318 48. -35.5999999999999943 re
+B
+BT
+/F1 8 Tf
+9.1999999999999993 TL
+0.314 g
+44. 516.2899999999999636 Td
+(Low) Tj
+ET
+1. g
+0.78 G
+0.1 w
+1. g
+88. 527.0900000000000318 120. -35.5999999999999943 re
+B
+BT
+/F1 8 Tf
+9.1999999999999993 TL
+0.314 g
+92. 516.2899999999999636 Td
+(HTTP API URL in local .env) Tj
+ET
+1. g
+0.78 G
+0.1 w
+1. g
+208. 527.0900000000000318 115. -35.5999999999999943 re
+B
+BT
+/F1 8 Tf
+9.1999999999999993 TL
+0.314 g
+212. 516.2899999999999636 Td
+(.env) Tj
+ET
+1. g
+0.78 G
+0.1 w
+1. g
+323. 527.0900000000000318 120. -35.5999999999999943 re
+B
+BT
+/F1 8 Tf
+9.1999999999999993 TL
+0.314 g
+327. 516.2899999999999636 Td
+(Unencrypted transport if reused) Tj
+T* (outside trusted local) Tj
+T* (environment.) Tj
+ET
+1. g
+0.78 G
+0.1 w
+1. g
+443. 527.0900000000000318 120. -35.5999999999999943 re
+B
+BT
+/F1 8 Tf
+9.1999999999999993 TL
+0.314 g
+447. 516.2899999999999636 Td
+(Enforce HTTPS in) Tj
+T* (staging/production and apply) Tj
+T* (HSTS server-side.) Tj
+ET
+0. G
+0.200025 w
+0.78 G
+0. w
+0. G
+0.200025 w
+0. G
+0.200025 w
+BT
+/F2 12 Tf
+13.7999999999999989 TL
+0. g
+40. 467.4900000000000091 Td
+(Positive Controls Observed) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0. g
+40. 451.4900000000000091 Td
+(- No hardcoded API keys/secrets found in source scan) Tj
+T* (- No dangerous HTML sink usage found \(eval/dangerouslySetInnerHTML\)) Tj
+T* (- Reset token sanity checks \(format/length\) present in auth flow) Tj
+T* (- Centralized 401 handling clears client session) Tj
+ET
+endstream
+endobj
+1 0 obj
+<</Type /Pages
+/Kids [3 0 R ]
+/Count 1
+>>
+endobj
+5 0 obj
+<<
+/Type /Font
+/BaseFont /Helvetica
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+6 0 obj
+<<
+/Type /Font
+/BaseFont /Helvetica-Bold
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+7 0 obj
+<<
+/Type /Font
+/BaseFont /Helvetica-Oblique
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+8 0 obj
+<<
+/Type /Font
+/BaseFont /Helvetica-BoldOblique
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+9 0 obj
+<<
+/Type /Font
+/BaseFont /Courier
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+10 0 obj
+<<
+/Type /Font
+/BaseFont /Courier-Bold
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+11 0 obj
+<<
+/Type /Font
+/BaseFont /Courier-Oblique
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+12 0 obj
+<<
+/Type /Font
+/BaseFont /Courier-BoldOblique
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+13 0 obj
+<<
+/Type /Font
+/BaseFont /Times-Roman
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+14 0 obj
+<<
+/Type /Font
+/BaseFont /Times-Bold
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+15 0 obj
+<<
+/Type /Font
+/BaseFont /Times-Italic
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+16 0 obj
+<<
+/Type /Font
+/BaseFont /Times-BoldItalic
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+17 0 obj
+<<
+/Type /Font
+/BaseFont /ZapfDingbats
+/Subtype /Type1
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+18 0 obj
+<<
+/Type /Font
+/BaseFont /Symbol
+/Subtype /Type1
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+2 0 obj
+<<
+/ProcSet [/PDF /Text /ImageB /ImageC /ImageI]
+/Font <<
+/F1 5 0 R
+/F2 6 0 R
+/F3 7 0 R
+/F4 8 0 R
+/F5 9 0 R
+/F6 10 0 R
+/F7 11 0 R
+/F8 12 0 R
+/F9 13 0 R
+/F10 14 0 R
+/F11 15 0 R
+/F12 16 0 R
+/F13 17 0 R
+/F14 18 0 R
+>>
+/XObject <<
+>>
+>>
+endobj
+19 0 obj
+<<
+/Producer (jsPDF 4.2.1)
+/CreationDate (D:20260430002257+05'00')
+>>
+endobj
+20 0 obj
+<<
+/Type /Catalog
+/Pages 1 0 R
+/OpenAction [3 0 R /FitH null]
+/PageLayout /OneColumn
+>>
+endobj
+xref
+0 21
+0000000000 65535 f 
+0000006561 00000 n 
+0000008378 00000 n 
+0000000015 00000 n 
+0000000152 00000 n 
+0000006618 00000 n 
+0000006743 00000 n 
+0000006873 00000 n 
+0000007006 00000 n 
+0000007143 00000 n 
+0000007266 00000 n 
+0000007395 00000 n 
+0000007527 00000 n 
+0000007663 00000 n 
+0000007791 00000 n 
+0000007918 00000 n 
+0000008047 00000 n 
+0000008180 00000 n 
+0000008282 00000 n 
+0000008626 00000 n 
+0000008712 00000 n 
+trailer
+<<
+/Size 21
+/Root 20 0 R
+/Info 19 0 R
+/ID [ <CE1388DF74F1CAFC8E891D2BF9ED9CE1> <CE1388DF74F1CAFC8E891D2BF9ED9CE1> ]
+>>
+startxref
+8816
+%%EOF

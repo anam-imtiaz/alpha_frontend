@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Code Review Report — Alpha Omega Admin Panel Frontend</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 11pt;
+    line-height: 1.6;
+    color: #1a1a2e;
+    background: #fff;
+    padding: 0;
+  }
+
+  /* ── Cover Page ── */
+  .cover {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0f3460 0%, #16213e 60%, #1a1a2e 100%);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 80px 80px;
+    page-break-after: always;
+  }
+  .cover .logo-area {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 60px;
+  }
+  .cover .logo-box {
+    width: 54px; height: 54px;
+    background: #e94560;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; font-weight: 900; color: #fff;
+  }
+  .cover .org-name { font-size: 16pt; font-weight: 600; opacity: 0.9; }
+  .cover h1 { font-size: 36pt; font-weight: 800; line-height: 1.2; margin-bottom: 18px; }
+  .cover h1 span { color: #e94560; }
+  .cover .subtitle { font-size: 14pt; opacity: 0.75; margin-bottom: 48px; }
+  .cover .meta-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px 40px;
+    margin-bottom: 60px;
+  }
+  .cover .meta-item label { font-size: 8pt; text-transform: uppercase; letter-spacing: 1px; opacity: 0.55; display: block; }
+  .cover .meta-item span { font-size: 11pt; font-weight: 500; }
+  .cover .score-badge {
+    background: rgba(233,69,96,0.15);
+    border: 2px solid #e94560;
+    border-radius: 14px;
+    padding: 18px 32px;
+    display: inline-flex; align-items: baseline; gap: 8px;
+  }
+  .cover .score-badge .num { font-size: 42pt; font-weight: 900; color: #e94560; line-height: 1; }
+  .cover .score-badge .denom { font-size: 18pt; opacity: 0.6; }
+  .cover .score-label { font-size: 10pt; text-transform: uppercase; letter-spacing: 1px; opacity: 0.6; margin-top: 4px; display: block; }
+
+  /* ── Content Pages ── */
+  .content { max-width: 900px; margin: 0 auto; padding: 40px 56px; }
+
+  h1.section { font-size: 22pt; color: #0f3460; border-bottom: 3px solid #e94560; padding-bottom: 8px; margin: 36px 0 20px; page-break-before: always; }
+  h1.section:first-of-type { page-break-before: avoid; }
+  h2 { font-size: 14pt; color: #0f3460; margin: 28px 0 10px; }
+  h3 { font-size: 11pt; color: #16213e; margin: 20px 0 8px; }
+
+  /* Severity Badges */
+  .badge {
+    display: inline-block; padding: 2px 10px; border-radius: 20px;
+    font-size: 8pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;
+    vertical-align: middle; margin-right: 6px;
+  }
+  .badge-critical { background: #fde8ec; color: #c0392b; border: 1px solid #e74c3c; }
+  .badge-high     { background: #fef0e7; color: #d35400; border: 1px solid #e67e22; }
+  .badge-medium   { background: #fefde7; color: #b7950b; border: 1px solid #f1c40f; }
+  .badge-low      { background: #eafaf1; color: #1e8449; border: 1px solid #27ae60; }
+
+  /* Finding Cards */
+  .finding {
+    border-left: 4px solid #ccc;
+    padding: 14px 18px;
+    margin: 16px 0;
+    background: #f9f9f9;
+    border-radius: 0 6px 6px 0;
+    page-break-inside: avoid;
+  }
+  .finding.critical { border-color: #e74c3c; background: #fff8f8; }
+  .finding.high     { border-color: #e67e22; background: #fffaf6; }
+  .finding.medium   { border-color: #f1c40f; background: #fffef5; }
+  .finding.low      { border-color: #27ae60; background: #f6fef9; }
+
+  .finding-title { font-weight: 700; font-size: 10.5pt; margin-bottom: 6px; }
+  .finding p, .finding li { font-size: 10pt; margin-bottom: 4px; }
+  .finding ul { padding-left: 18px; margin: 6px 0; }
+
+  code {
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 9pt;
+    background: #f0f0f0;
+    padding: 1px 5px;
+    border-radius: 3px;
+  }
+  pre {
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 8.5pt;
+    background: #1a1a2e;
+    color: #e8e8e8;
+    padding: 14px 16px;
+    border-radius: 6px;
+    overflow: auto;
+    margin: 10px 0;
+    line-height: 1.5;
+  }
+
+  /* Summary Table */
+  table.summary {
+    width: 100%; border-collapse: collapse; margin: 20px 0;
+    font-size: 10pt;
+  }
+  table.summary th {
+    background: #0f3460; color: #fff;
+    padding: 10px 14px; text-align: left; font-size: 9pt;
+    text-transform: uppercase; letter-spacing: 0.5px;
+  }
+  table.summary td { padding: 9px 14px; border-bottom: 1px solid #e8e8e8; }
+  table.summary tr:nth-child(even) td { background: #f7f9fc; }
+  table.summary tr:hover td { background: #edf2f7; }
+
+  /* Stats Row */
+  .stats-row {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+    margin: 24px 0;
+  }
+  .stat-card {
+    border-radius: 8px; padding: 16px 20px; text-align: center;
+  }
+  .stat-card.c { background: #fde8ec; border: 1px solid #e74c3c; }
+  .stat-card.h { background: #fef0e7; border: 1px solid #e67e22; }
+  .stat-card.m { background: #fefde7; border: 1px solid #f1c40f; }
+  .stat-card.l { background: #eafaf1; border: 1px solid #27ae60; }
+  .stat-card .count { font-size: 30pt; font-weight: 900; line-height: 1; }
+  .stat-card.c .count { color: #c0392b; }
+  .stat-card.h .count { color: #d35400; }
+  .stat-card.m .count { color: #b7950b; }
+  .stat-card.l .count { color: #1e8449; }
+  .stat-card .label { font-size: 8pt; text-transform: uppercase; letter-spacing: 1px; margin-top: 4px; opacity: 0.7; }
+
+  .strength-item { padding: 8px 14px; border-left: 3px solid #27ae60; background: #f6fef9; margin: 8px 0; font-size: 10pt; border-radius: 0 4px 4px 0; }
+
+  .toc { list-style: none; padding: 0; margin: 20px 0; }
+  .toc li { padding: 6px 0; border-bottom: 1px dotted #ccc; display: flex; justify-content: space-between; font-size: 10.5pt; }
+  .toc li span { color: #999; }
+
+  p { margin: 8px 0; font-size: 10.5pt; }
+
+  @media print {
+    body { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    .cover { min-height: auto; padding: 60px; }
+    .content { padding: 30px 40px; }
+    h1.section { page-break-before: always; }
+    .finding { page-break-inside: avoid; }
+    pre { white-space: pre-wrap; word-break: break-all; }
+  }
+
+  @page { margin: 0; size: A4; }
+  @page :not(:first) { margin: 15mm 20mm; }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════ COVER ══════════════════ -->
+<div class="cover">
+  <div class="logo-area">
+    <div class="logo-box">AO</div>
+    <span class="org-name">Alpha Omega · Admin Panel</span>
+  </div>
+
+  <h1>Code Review<br><span>Report</span></h1>
+  <p class="subtitle">Comprehensive security, quality &amp; architecture audit</p>
+
+  <div class="meta-grid">
+    <div class="meta-item"><label>Project</label><span>alpha_omega_project_frontend</span></div>
+    <div class="meta-item"><label>Date</label><span>April 29, 2026</span></div>
+    <div class="meta-item"><label>Stack</label><span>Vite 8 · React 19 · TypeScript · Tailwind v4</span></div>
+    <div class="meta-item"><label>Files Reviewed</label><span>48 source files</span></div>
+    <div class="meta-item"><label>Reviewer</label><span>Claude Sonnet 4.6 (AI Code Review)</span></div>
+    <div class="meta-item"><label>Total Findings</label><span>19 (2 Critical · 3 High · 7 Medium · 7 Low)</span></div>
+  </div>
+
+  <div class="score-badge">
+    <span class="num">6.5</span>
+    <span class="denom">/ 10</span>
+  </div>
+  <span class="score-label">Overall Quality Score</span>
+</div>
+
+<!-- ══════════════════ CONTENT ══════════════════ -->
+<div class="content">
+
+<!-- TABLE OF CONTENTS -->
+<h1 class="section" style="page-break-before:avoid;">Table of Contents</h1>
+<ul class="toc">
+  <li><span>1</span> Executive Summary<span>2</span></li>
+  <li><span>2</span> Security<span>3</span></li>
+  <li><span>3</span> Architecture &amp; Design<span>4</span></li>
+  <li><span>4</span> TypeScript &amp; Type Safety<span>5</span></li>
+  <li><span>5</span> Performance<span>6</span></li>
+  <li><span>6</span> Error Handling<span>7</span></li>
+  <li><span>7</span> Code Quality<span>8</span></li>
+  <li><span>8</span> Accessibility<span>9</span></li>
+  <li><span>9</span> Testing Gaps<span>10</span></li>
+  <li><span>10</span> Prioritized Recommendations<span>11</span></li>
+</ul>
+
+<!-- ══ SECTION 1 ══ -->
+<h1 class="section">1 · Executive Summary</h1>
+
+<div class="stats-row">
+  <div class="stat-card c"><div class="count">2</div><div class="label">Critical</div></div>
+  <div class="stat-card h"><div class="count">3</div><div class="label">High</div></div>
+  <div class="stat-card m"><div class="count">7</div><div class="label">Medium</div></div>
+  <div class="stat-card l"><div class="count">7</div><div class="label">Low</div></div>
+</div>
+
+<h2>Strengths</h2>
+<div class="strength-item"><strong>Consistent UX pattern</strong> — Every list page follows an identical layout: debounced search → server-side filter → paginated table → delete confirmation modal. This structural consistency reduces cognitive load for future contributors.</div>
+<div class="strength-item"><strong>Solid auth infrastructure</strong> — The axios interceptor auto-clears the session on 401 and routes to <code>/login</code>. <code>ProtectedRoute</code> is clean. Token storage in <code>sessionStorage</code> limits cross-tab leakage.</div>
+<div class="strength-item"><strong>Strong password enforcement</strong> — <code>PasswordStrengthMeter</code> is shared across all password-entry surfaces with a consistent <code>passwordMeetsRequirements</code> guard on submission.</div>
+
+<h2>Critical Issues</h2>
+
+<div class="finding critical">
+  <div class="finding-title"><span class="badge badge-critical">Critical</span> <code>xlsx</code> package has two unpatched HIGH CVEs</div>
+  <p>Prototype Pollution (GHSA-4r6h-8v6p-xvw6, CVSS 7.8) and ReDoS (GHSA-5pgg-2g8v-p4x9, CVSS 7.5). No fix available at any semver range.</p>
+</div>
+
+<div class="finding critical">
+  <div class="finding-title"><span class="badge badge-critical">Critical</span> Unbounded <code>fetchAll()</code> fetches entire claims dataset into browser memory</div>
+  <p>Both <code>Agents.tsx</code> and <code>AgentDetail.tsx</code> call <code>claimService.fetchAll()</code> (<code>?all=true</code>) with no pagination. With production data this will cause memory crashes and multi-second loading times.</p>
+</div>
+
+<p><strong>Merge Recommendation: BLOCK</strong> — The two critical issues must be resolved before production deployment. The three High-severity issues should also be addressed in the next release cycle.</p>
+
+<!-- ══ SECTION 2 ══ -->
+<h1 class="section">2 · Security</h1>
+
+<div class="finding critical">
+  <div class="finding-title"><span class="badge badge-critical">Critical</span> <code>package.json:22</code> — <code>xlsx@0.18.5</code> CVEs with no fix</div>
+  <p><strong>Risk:</strong> Prototype Pollution (CVSS 7.8) can corrupt JS prototypes, enabling data tampering. ReDoS (CVSS 7.5) causes denial-of-service on attacker-controlled spreadsheet input. The package has been unmaintained since ~2023.</p>
+  <p><strong>Fix:</strong> The package may be vestigial — no source file imports <code>xlsx</code> directly. If unused, run <code>npm uninstall xlsx</code>. If needed, replace with <code>exceljs</code> (actively maintained, no known CVEs).</p>
+</div>
+
+<div class="finding medium">
+  <div class="finding-title"><span class="badge badge-medium">Medium</span> <code>src/context/AuthContext.tsx:47-48</code> — Role field never gates routes or actions</div>
+  <p><strong>Risk:</strong> The <code>role</code> field on <code>AuthUser</code> is stored but never used to protect any route or action. Any authenticated user can reach admin pages. If the backend does not enforce roles either, any authenticated user can perform privileged operations.</p>
+  <p><strong>Fix:</strong> Add role-based route guards if the backend does not enforce them, or document that the backend is the authority.</p>
+</div>
+
+<div class="finding medium">
+  <div class="finding-title"><span class="badge badge-medium">Medium</span> <code>src/lib/axios.ts:9-10</code> — Module-level <code>_navigate</code> creates singleton navigation dependency</div>
+  <p><strong>Risk:</strong> In React Strict Mode (active in <code>main.tsx</code>), effects fire twice in development; <code>_navigate</code> could briefly be null. More importantly, this tightly couples the HTTP library to React Router, making it untestable in isolation.</p>
+  <p><strong>Fix:</strong> Pass an <code>onUnauthorized</code> callback to the axios instance factory, or use an event bus pattern.</p>
+</div>
+
+<div class="finding medium">
+  <div class="finding-title"><span class="badge badge-medium">Medium</span> <code>src/pages/auth/Login.tsx:7,30</code> — Username written to <code>localStorage</code> permanently</div>
+  <p><strong>Risk:</strong> Persists across browser profiles on shared machines with no expiry. Any same-origin JavaScript can read it.</p>
+  <p><strong>Fix:</strong> Add a 30-day expiry timestamp alongside the key, or store a <code>remember_username_expiry</code> key and check it on load.</p>
+</div>
+
+<div class="finding medium">
+  <div class="finding-title"><span class="badge badge-medium">Medium</span> <code>ClaimCreate.tsx:47</code> vs <code>ClaimEdit.tsx:47</code> — Validation regex divergence</div>
+  <p><strong>Risk:</strong> Create uses Unicode-aware regex (<code>/[^\p{L}\p{M}0-9 '.\-]/u</code>) while Edit uses ASCII-only (<code>/[^a-zA-Z0-9 '.-]/</code>). An agent named "José García" passes Create but fails Edit, making those records impossible to resave.</p>
+  <p><strong>Fix:</strong> Extract to <code>src/lib/validators.ts</code> and use the Unicode-aware version everywhere.</p>
+</div>
+
+<div class="finding low">
+  <div class="finding-title"><span class="badge badge-low">Low</span> <code>src/pages/agents/AgentDetail.tsx:221</code> — Route param decoded and rendered without validation</div>
+  <p>Currently safe because React's JSX escaping prevents XSS in text nodes. Fragile if <code>decodedName</code> is ever used in <code>dangerouslySetInnerHTML</code> or an <code>href</code>. Validate against known agent names before rendering.</p>
+</div>
+
+<!-- ══ SECTION 3 ══ -->
+<h1 class="section">3 · Architecture &amp; Design</h1>
+
+<div class="finding high">
+  <div class="finding-title"><span class="badge badge-high">High</span> Massive copy-paste duplication across 16 files</div>
+  <p><strong>Affected files:</strong> <code>Users.tsx</code>, <code>Policies.tsx</code>, <code>Carriers.tsx</code>, <code>Claims.tsx</code>, <code>ClaimTypes.tsx</code>, all Create/Edit pages (10 files), <code>AgentDetail.tsx</code>.</p>
+  <p><strong>Duplicated:</strong> <code>inputCls</code>, <code>inputErrCls</code>, <code>buildPageButtons</code>, <code>statusDisplay</code>, <code>PAGE_SIZE</code>, the <code>Field</code> wrapper component, and 4 nearly identical delete modals.</p>
+  <p><strong>Evidence of divergence:</strong> <code>buildPageButtons</code> uses <code>'...'</code> in <code>Dashboard.tsx</code> but <code>'…'</code> (Unicode ellipsis) in list pages.</p>
+  <p><strong>Fix:</strong></p>
+  <ul>
+    <li><code>src/components/ui/Field.tsx</code> — shared label/error wrapper</li>
+    <li><code>src/components/ui/DeleteModal.tsx</code> — generic delete confirmation (replaces 4 identical modals)</li>
+    <li><code>src/components/ui/Pagination.tsx</code> — <code>buildPageButtons</code> + pagination controls</li>
+    <li><code>src/lib/utils.ts</code> — <code>statusDisplay</code>, <code>inputCls</code>, <code>inputErrCls</code>, <code>PAGE_SIZE</code></li>
+  </ul>
+</div>
+
+<div class="finding high">
+  <div class="finding-title"><span class="badge badge-high">High</span> Three divergent <code>RangeSlider</code> implementations</div>
+  <p><code>Dashboard.tsx</code> defines a <code>RangeSlider</code> component at lines 98–146. <code>Claims.tsx</code> (301–502) and <code>AgentDetail.tsx</code> have their own versions. The one in <code>Dashboard.tsx</code> is the most complete.</p>
+  <p><strong>Fix:</strong> Move to <code>src/components/ui/RangeSlider.tsx</code> and import everywhere.</p>
+</div>
+
+<div class="finding medium">
+  <div class="finding-title"><span class="badge badge-medium">Medium</span> <code>src/pages/dashboard/Dashboard.tsx</code> — 915-line monolith with 18 state variables</div>
+  <p>Contains chart rendering, filter logic, pagination, export, animated counters, and table rendering all in one component.</p>
+  <p><strong>Fix:</strong> Decompose into <code>&lt;StatCards&gt;</code>, <code>&lt;FilterPanel&gt;</code>, <code>&lt;ClaimsChart&gt;</code>, <code>&lt;TopAgentsChart&gt;</code>, <code>&lt;AgentTable&gt;</code>.</p>
+</div>
+
+<div class="finding medium">
+  <div class="finding-title"><span class="badge badge-medium">Medium</span> <code>src/App.tsx:55</code> — Agent routes keyed by free-text name</div>
+  <p>The code itself comments: "Duplicate or renamed agents will break this route." A URL like <code>/agents/John%20Smith</code> is fragile. Two agents with the same name produce a merged view.</p>
+  <p><strong>Fix:</strong> If agents need stable identity, add an <code>agent_id</code> field on <code>Claim</code> and use it as the route parameter.</p>
+</div>
+
+<!-- ══ SECTION 4 ══ -->
+<h1 class="section">4 · TypeScript &amp; Type Safety</h1>
+
+<div class="finding high">
+  <div class="finding-title"><span class="badge badge-high">High</span> <code>err: any</code> in 14 catch blocks bypasses type system</div>
+  <p><strong>Files:</strong> <code>ForgotPassword.tsx:26</code>, <code>ResetPassword.tsx:62</code>, <code>CarrierCreate.tsx:53</code>, <code>CarrierEdit.tsx:63</code>, <code>ClaimTypeCreate.tsx:50</code>, <code>ClaimTypeEdit.tsx:60</code>, <code>ClaimCreate.tsx:156</code>, <code>ClaimEdit.tsx:200</code>, <code>PolicyCreate.tsx:50</code>, <code>PolicyEdit.tsx:60</code>, <code>Profile.tsx:76</code>, <code>Profile.tsx:107</code>, <code>UserCreate.tsx:78</code>, <code>UserEdit.tsx:101</code>.</p>
+  <p><strong>Risk:</strong> <code>err.response?.data</code> accesses silently return <code>undefined</code> when the error is not an Axios error (e.g., a programming bug in the try block throws a plain <code>Error</code>). This bypasses <code>strict: true</code>.</p>
+  <p><strong>Fix:</strong> Create a shared utility and use <code>catch (err: unknown)</code>:</p>
+<pre>// src/lib/apiError.ts
+import type { AxiosError } from 'axios'
+
+export function extractApiMessage(err: unknown, fallback = 'Something went wrong.'): string {
+  const e = err as AxiosError&lt;{ message?: string; error?: string }&gt;
+  if (e.response?.data?.message) return e.response.data.message
+  if (e.response?.data?.error) return e.response.data.error
+  return fallback
+}</pre>
+</div>
+
+<div class="finding medium">
+  <div class="finding-title"><span class="badge badge-medium">Medium</span> <code>src/pages/claims/ClaimEdit.tsx:91-98</code> — <code>toId</code> and <code>toDate</code> helpers accept <code>any</code></div>
+  <p>These helpers silence the type checker for the entire claim normalization block, masking that the API response shape is inconsistent across field names (<code>carrier_id</code> vs <code>carrier</code>, <code>policy_type_id</code> vs <code>policy_id</code>, etc.).</p>
+  <p><strong>Fix:</strong> Define a <code>RawClaim</code> type that reflects what the API actually returns, cast once, and map to <code>ClaimPayload</code> using typed accessors.</p>
+</div>
+
+<div class="finding medium">
+  <div class="finding-title"><span class="badge badge-medium">Medium</span> <code>src/types/claim.ts</code> — Interface does not match API response shape</div>
+  <p><code>ClaimEdit.tsx</code> accesses <code>claim.carrier_id</code>, <code>claim.policy_type_id</code>, <code>claim.lob_date</code>, <code>claim.date_of_lob</code> — fields absent from the <code>Claim</code> interface. TypeScript cannot catch this because <code>claimService.getById</code> is inferred as returning <code>any</code>.</p>
+  <p><strong>Fix:</strong> Add explicit return type annotation to <code>claimService.getById</code>. Introduce a <code>ClaimResponse</code> interface for what the API returns, separate from the display <code>Claim</code> type.</p>
+</div>
+
+<!-- ══ SECTION 5 ══ -->
+<h1 class="section">5 · Performance</h1>
+
+<div class="finding critical">
+  <div class="finding-title"><span class="badge badge-critical">Critical</span> <code>Agents.tsx:36</code> &amp; <code>AgentDetail.tsx:137</code> — Unbounded <code>claimService.fetchAll()</code></div>
+  <p><strong>Risk:</strong> <code>GET /claims?all=true</code> fetches the entire claims table with no limit. With 50,000 records the browser receives a JSON payload potentially exceeding 50 MB, causing out-of-memory crashes on mobile, multi-second loads, and React re-renders on every filter interaction.</p>
+  <p><code>AgentDetail.tsx</code> also calls <code>fetchAll()</code> a second time to populate the zip code filter, doubling the payload download.</p>
+  <p><strong>Fix:</strong> Add a <code>GET /agents</code> endpoint returning pre-aggregated rows (name, total, open, closed, totalPremium, totalPaid) with server-side pagination. Add a <code>GET /agents/:name/zip-codes</code> lightweight endpoint for the filter dropdown.</p>
+</div>
+
+<div class="finding medium">
+  <div class="finding-title"><span class="badge badge-medium">Medium</span> Multiple parallel redundant reference data fetches</div>
+  <p><code>Dashboard.tsx:185-195</code>, <code>Claims.tsx:81-91</code>, <code>ClaimCreate.tsx:78-88</code>, <code>ClaimEdit.tsx:82-90</code>, <code>AgentDetail.tsx:132-143</code> each independently fetch carriers, claim types, and policy types on mount.</p>
+  <p>This is partially mitigated by <code>refCache.ts</code> (5-min TTL). Confirm the cache is hit on second mount. The primary issue remains <code>claimService.fetchAll()</code> which has no cache.</p>
+</div>
+
+<div class="finding low">
+  <div class="finding-title"><span class="badge badge-low">Low</span> <code>Dashboard.tsx:46-65</code> — 9 concurrent <code>requestAnimationFrame</code> loops for stat animations</div>
+  <p>Each <code>AnimatedAmount</code> instance runs its own RAF loop for 1.1 s, producing ~540 state updates/sec during animation. React 19's automatic batching mitigates this, but it's unnecessary overhead.</p>
+  <p><strong>Fix:</strong> Use CSS transitions on a <code>--value</code> custom property instead of React state.</p>
+</div>
+
+<div class="finding low">
+  <div class="finding-title"><span class="badge badge-low">Low</span> <code>Dashboard.tsx:235-244</code> — Missing <code>useCallback</code> on <code>setFilter</code> / <code>setRangeFilter</code></div>
+  <p>These functions are passed as props to <code>RangeSlider</code> children. Without <code>useCallback</code>, every parent render recreates them, causing unnecessary child re-renders.</p>
+</div>
+
+<!-- ══ SECTION 6 ══ -->
+<h1 class="section">6 · Error Handling</h1>
+
+<div class="finding high">
+  <div class="finding-title"><span class="badge badge-high">High</span> Silent delete failure across all 6 list pages</div>
+  <p><strong>Files:</strong> <code>Users.tsx:103</code>, <code>Policies.tsx:96</code>, <code>Carriers.tsx:96</code>, <code>ClaimTypes.tsx:96</code>, <code>Claims.tsx:137</code>, <code>AgentDetail.tsx:189</code>.</p>
+  <p><strong>Pattern:</strong> <code>catch { setDeleteTarget(null) }</code> — the modal closes silently on failure. If a DELETE fails due to foreign key constraints or a 422/500 response, the user believes the record was deleted but it remains in the database.</p>
+<pre>// Fix: keep modal open and show error
+} catch {
+  setDeleteError('Could not delete. This item may be referenced by other records.')
+  // do NOT call setDeleteTarget(null) — keep modal open
+}</pre>
+</div>
+
+<div class="finding medium">
+  <div class="finding-title"><span class="badge badge-medium">Medium</span> Reference data load errors silently swallowed</div>
+  <p><code>ClaimCreate.tsx:87</code>, <code>ClaimEdit.tsx:90</code>, <code>Dashboard.tsx:194</code>, <code>AgentDetail.tsx:143</code> all use <code>.catch(() => {})</code> for reference data fetches.</p>
+  <p><strong>Risk:</strong> If carriers, claim types, or policy types fail to load, dropdowns are empty with no explanation. Users can submit with blank required fields and receive confusing server errors.</p>
+  <p><strong>Fix:</strong> Set a <code>refLoadError</code> state and display a warning banner: "Could not load reference data. Please refresh the page."</p>
+</div>
+
+<div class="finding low">
+  <div class="finding-title"><span class="badge badge-low">Low</span> <code>src/services/statsService.ts:53-57</code> — PDF blob URL revoked on a size heuristic</div>
+  <p>URL is revoked after <code>Math.max(30_000, blob.size / 50_000)</code> ms. If the browser is slow, the PDF renders as a blank page. Use a download anchor with synchronous revoke instead of a timed window open.</p>
+</div>
+
+<!-- ══ SECTION 7 ══ -->
+<h1 class="section">7 · Code Quality</h1>
+
+<div class="finding low">
+  <div class="finding-title"><span class="badge badge-low">Low</span> <code>src/services/claimService.ts:43-48</code> — Dead <code>listAll</code> function</div>
+  <p>Defined but never imported. Remove it or replace <code>fetchAll</code> with it for naming consistency.</p>
+</div>
+
+<div class="finding low">
+  <div class="finding-title"><span class="badge badge-low">Low</span> <code>src/pages/auth/Login.tsx:166</code> — Hardcoded <code>© 2024</code></div>
+  <p>Compare with <code>ResetPassword.tsx:281</code> which correctly uses <code>new Date().getFullYear()</code>. Fix: <code>© {new Date().getFullYear()} Alpha Omega</code>.</p>
+</div>
+
+<div class="finding low">
+  <div class="finding-title"><span class="badge badge-low">Low</span> <code>src/main.tsx:6</code> — Non-null assertion on <code>getElementById</code></div>
+  <p>If the <code>#root</code> element is absent (mis-deployed HTML), the <code>!</code> produces a cryptic crash instead of a clear message.</p>
+<pre>const root = document.getElementById('root')
+if (!root) throw new Error('Root element #root not found')
+createRoot(root).render(...)</pre>
+</div>
+
+<div class="finding low">
+  <div class="finding-title"><span class="badge badge-low">Low</span> <code>src/pages/Placeholder.tsx</code> — Unused file not referenced in <code>App.tsx</code></div>
+  <p>Dead file — remove or document intended use.</p>
+</div>
+
+<!-- ══ SECTION 8 ══ -->
+<h1 class="section">8 · Accessibility</h1>
+
+<div class="finding medium">
+  <div class="finding-title"><span class="badge badge-medium">Medium</span> Icon-only buttons missing <code>aria-label</code> across all list pages</div>
+  <p>All edit/delete action buttons in list page tables use only a <code>title</code> attribute. WCAG 2.1 SC 4.1.2 requires programmatic labels. The <code>title</code> attribute is unreliable for screen readers.</p>
+<pre>// Fix
+&lt;button aria-label={`Edit user ${u.first_name} ${u.last_name}`} title="Edit user"&gt;
+  &lt;Pencil size={13} /&gt;
+&lt;/button&gt;</pre>
+  <p><strong>Files:</strong> <code>Users.tsx:226-239</code>, <code>Policies.tsx</code>, <code>Carriers.tsx</code>, <code>Claims.tsx</code>, <code>ClaimTypes.tsx</code>, <code>Sidebar.tsx:91-96</code> (collapse toggle).</p>
+</div>
+
+<div class="finding medium">
+  <div class="finding-title"><span class="badge badge-medium">Medium</span> <code>Field</code> component missing <code>htmlFor</code>/<code>id</code> association in most form files</div>
+  <p>When <code>&lt;label&gt;</code> is not programmatically linked to its <code>&lt;input&gt;</code>, clicking the label doesn't focus the input and screen readers can't announce the association. <code>ClaimCreate.tsx</code> correctly passes an <code>id</code> prop — apply this pattern to all other form pages.</p>
+</div>
+
+<div class="finding medium">
+  <div class="finding-title"><span class="badge badge-medium">Medium</span> Delete modals missing dialog ARIA attributes and focus management</div>
+  <p><strong>Files:</strong> <code>PolicyDeleteModal.tsx</code>, <code>CarrierDeleteModal.tsx</code>, <code>ClaimTypeDeleteModal.tsx</code>, <code>ClaimDeleteModal.tsx</code>, <code>Users.tsx:292</code>.</p>
+  <p>Missing <code>role="dialog"</code>, <code>aria-modal="true"</code>, <code>aria-labelledby</code>, and focus management (focus should move to Cancel button when modal opens).</p>
+</div>
+
+<div class="finding low">
+  <div class="finding-title"><span class="badge badge-low">Low</span> Table <code>&lt;th&gt;</code> elements missing <code>scope="col"</code></div>
+  <p><strong>Files:</strong> <code>Policies.tsx:183-188</code>, <code>Carriers.tsx:183-188</code>, <code>ClaimTypes.tsx:183-188</code>. Compare with <code>Dashboard.tsx:829-840</code> which correctly uses <code>scope="col"</code>.</p>
+</div>
+
+<div class="finding low">
+  <div class="finding-title"><span class="badge badge-low">Low</span> Search inputs labeled only by <code>placeholder</code></div>
+  <p>Placeholders disappear on input, leaving the field unlabeled. Add <code>aria-label="Search users"</code> (or appropriate entity) to all search inputs across list pages.</p>
+</div>
+
+<!-- ══ SECTION 9 ══ -->
+<h1 class="section">9 · Testing Gaps</h1>
+
+<p>No test files were found anywhere in the repository. The following areas represent the highest-risk untested paths:</p>
+
+<table class="summary">
+  <thead>
+    <tr><th>Area</th><th>File</th><th>Risk if Broken</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Authentication flow</td><td><code>AuthContext.tsx</code>, <code>axios.ts</code></td><td>Entire application inaccessible</td></tr>
+    <tr><td><code>passwordMeetsRequirements</code></td><td><code>PasswordStrengthMeter.tsx</code></td><td>User creation &amp; password reset silently broken</td></tr>
+    <tr><td><code>buildPageButtons</code> pagination</td><td>All list pages</td><td>Pagination breaks at boundary page counts</td></tr>
+    <tr><td>Claim form conditional validation</td><td><code>ClaimCreate.tsx:validate()</code></td><td>Invalid claims accepted or valid claims rejected</td></tr>
+    <tr><td>API response normalization</td><td><code>ClaimEdit.tsx:toId/toDate</code></td><td>Silent data corruption on edit/save</td></tr>
+    <tr><td>Reference data cache</td><td><code>refCache.ts</code></td><td>Stale data served after TTL expiry</td></tr>
+    <tr><td>Stats service export</td><td><code>statsService.ts</code></td><td>PDF/Excel export produces blank files</td></tr>
+  </tbody>
+</table>
+
+<p><strong>Recommended setup:</strong> Add Vitest (already compatible with Vite 8) + React Testing Library. Start with pure function unit tests for <code>passwordMeetsRequirements</code>, <code>buildPageButtons</code>, and <code>extractApiMessage</code>, then integration tests for the auth flow.</p>
+
+<!-- ══ SECTION 10 ══ -->
+<h1 class="section">10 · Prioritized Recommendations</h1>
+
+<h2>CRITICAL — Must fix before production</h2>
+
+<table class="summary">
+  <thead><tr><th>#</th><th>Issue</th><th>File</th><th>Action</th></tr></thead>
+  <tbody>
+    <tr>
+      <td><span class="badge badge-critical">C-1</span></td>
+      <td>Remove <code>xlsx</code> package with active CVEs</td>
+      <td><code>package.json:22</code></td>
+      <td>Run <code>npm uninstall xlsx</code>; replace with <code>exceljs</code> if needed</td>
+    </tr>
+    <tr>
+      <td><span class="badge badge-critical">C-2</span></td>
+      <td>Eliminate unbounded <code>fetchAll()</code> calls</td>
+      <td><code>Agents.tsx:36</code>, <code>AgentDetail.tsx:137</code></td>
+      <td>Add <code>/agents</code> aggregation endpoint; paginate</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>HIGH — Address in next release</h2>
+
+<table class="summary">
+  <thead><tr><th>#</th><th>Issue</th><th>File(s)</th><th>Action</th></tr></thead>
+  <tbody>
+    <tr>
+      <td><span class="badge badge-high">H-1</span></td>
+      <td>Silent delete failure — modal closes with no feedback</td>
+      <td><code>Users.tsx:103</code> + 5 others</td>
+      <td>Show error inside modal; keep modal open on failure</td>
+    </tr>
+    <tr>
+      <td><span class="badge badge-high">H-2</span></td>
+      <td><code>catch (err: any)</code> in 14 catch blocks</td>
+      <td>14 files</td>
+      <td>Create <code>src/lib/apiError.ts</code>; use <code>catch (err: unknown)</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge badge-high">H-3</span></td>
+      <td>Massive code duplication across 16 files</td>
+      <td>All list &amp; form pages</td>
+      <td>Extract <code>Field</code>, <code>Pagination</code>, <code>DeleteModal</code> to <code>src/components/ui/</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>MEDIUM — Scheduled technical debt</h2>
+
+<table class="summary">
+  <thead><tr><th>#</th><th>Issue</th><th>File(s)</th></tr></thead>
+  <tbody>
+    <tr><td><span class="badge badge-medium">M-1</span></td><td>Validation regex divergence between Create &amp; Edit</td><td><code>ClaimCreate.tsx:47</code>, <code>ClaimEdit.tsx:47</code></td></tr>
+    <tr><td><span class="badge badge-medium">M-2</span></td><td>Reference data load errors silently ignored</td><td><code>ClaimCreate.tsx:87</code>, <code>ClaimEdit.tsx:90</code>, 2 others</td></tr>
+    <tr><td><span class="badge badge-medium">M-3</span></td><td>Icon-only buttons missing <code>aria-label</code></td><td>All list pages, <code>Sidebar.tsx</code></td></tr>
+    <tr><td><span class="badge badge-medium">M-4</span></td><td>Delete modals missing dialog ARIA &amp; focus management</td><td>4 delete modal components</td></tr>
+    <tr><td><span class="badge badge-medium">M-5</span></td><td><code>Field</code> component <code>htmlFor</code>/<code>id</code> missing</td><td>Most form pages</td></tr>
+    <tr><td><span class="badge badge-medium">M-6</span></td><td><code>Dashboard.tsx</code> 915-line monolith</td><td><code>Dashboard.tsx</code></td></tr>
+    <tr><td><span class="badge badge-medium">M-7</span></td><td><code>Claim</code> type doesn't match API response shape</td><td><code>src/types/claim.ts</code>, <code>ClaimEdit.tsx</code></td></tr>
+  </tbody>
+</table>
+
+<h2>LOW — When convenient</h2>
+
+<table class="summary">
+  <thead><tr><th>#</th><th>Issue</th><th>File</th></tr></thead>
+  <tbody>
+    <tr><td><span class="badge badge-low">L-1</span></td><td>Non-null assertion on <code>getElementById</code></td><td><code>src/main.tsx:6</code></td></tr>
+    <tr><td><span class="badge badge-low">L-2</span></td><td>Hardcoded <code>© 2024</code></td><td><code>src/pages/auth/Login.tsx:166</code></td></tr>
+    <tr><td><span class="badge badge-low">L-3</span></td><td>Dead <code>listAll</code> function</td><td><code>src/services/claimService.ts:43</code></td></tr>
+    <tr><td><span class="badge badge-low">L-4</span></td><td>Unused <code>Placeholder.tsx</code></td><td><code>src/pages/Placeholder.tsx</code></td></tr>
+    <tr><td><span class="badge badge-low">L-5</span></td><td>Table <code>&lt;th&gt;</code> missing <code>scope="col"</code></td><td><code>Policies.tsx</code>, <code>Carriers.tsx</code>, <code>ClaimTypes.tsx</code></td></tr>
+    <tr><td><span class="badge badge-low">L-6</span></td><td>Search inputs labeled only by placeholder</td><td>All list pages</td></tr>
+    <tr><td><span class="badge badge-low">L-7</span></td><td>Missing <code>useCallback</code> on filter setters</td><td><code>Dashboard.tsx:235-244</code></td></tr>
+  </tbody>
+</table>
+
+<br/>
+<hr style="border:1px solid #e0e0e0; margin:40px 0 20px;" />
+<p style="text-align:center; font-size:9pt; color:#999;">
+  Generated by Claude Sonnet 4.6 (AI Code Review) · Alpha Omega Admin Panel Frontend · April 29, 2026<br/>
+  This report is for internal use only.
+</p>
+
+</div>
+</body>
+</html>

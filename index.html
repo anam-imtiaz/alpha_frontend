@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- CSP must be delivered via HTTP response headers, not <meta>:
+         - connect-src: hostname 'alpha_omega_project.test' contains underscores (invalid per RFC) which CSP parsers reject
+         - frame-ancestors: ignored in <meta> by spec — only works as an HTTP header
+         Configure Content-Security-Policy and X-Frame-Options in your Laravel middleware instead. -->
+    <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+    <title>Alpha Omega | Admin Panel</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
